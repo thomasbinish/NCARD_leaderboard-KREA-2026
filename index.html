@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Data Science Assessment Leaderboard — NorthCARD MBA 2025–27</title>
+<meta name="description" content="NorthCARD MBA 2025–27 Data Science Assessment Leaderboard — Foundations of Data Science & ML and Advanced EDA"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+
+<!-- ── FIXED LOGO ── -->
+<div id="fixed-logo-wrap">
+  <img class="logo-img" src="https://northcard.org/wp-content/uploads/2024/09/small-logo-north-card-1.jpg" alt="NorthCARD Logo"/>
+  <div class="logo-text">NorthCARD<span>MBA 2025–27</span></div>
+</div>
+
+<!-- ── THEME TOGGLE ── -->
+<button id="theme-toggle" title="Toggle theme" aria-label="Toggle dark/light mode">
+  <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+  <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+</button>
+
+<!-- ── HEADER ── -->
+<div class="header">
+  <div class="header-top">
+    <div class="logo-wrap">
+      <img class="logo-img-header" src="https://northcard.org/wp-content/uploads/2024/09/small-logo-north-card-1.jpg" alt="NorthCARD Logo"/>
+    </div>
+    <div class="header-text">
+      <div class="badge-row">
+        <span class="badge-pill blue">MBA 2025–27 Batch</span>
+        <span class="badge-pill purple">Data Science Track</span>
+      </div>
+      <h1>Assessment Leaderboard</h1>
+      <p>Foundations of Data Science &nbsp;·&nbsp; ML &amp; Advanced EDA</p>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-chip">Total Students: <span id="hTotal">—</span></div>
+    <div class="stat-chip">Batch Avg: <span id="hAvg">—</span></div>
+    <div class="stat-chip">Highest: <span id="hTop">—</span></div>
+    <div class="stat-chip">Groups: <span id="hGroups">—</span></div>
+  </div>
+</div>
+
+<!-- ── CONTROLS ── -->
+<div class="controls">
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    <input id="searchInput" type="text" placeholder="Search name or roll number…"/>
+  </div>
+  <div class="tab-group">
+    <button class="tab-btn active" data-view="overall">Overall</button>
+    <button class="tab-btn" data-view="fds">FDS</button>
+    <button class="tab-btn" data-view="ml">ML &amp; EDA</button>
+    <button class="tab-btn" data-view="analytics">Analytics</button>
+  </div>
+  <select class="ctrl" id="groupFilter">
+    <option value="">All Groups</option>
+  </select>
+  <select class="ctrl" id="perPage">
+    <option value="15">15/page</option>
+    <option value="25" selected>25/page</option>
+    <option value="50">50/page</option>
+    <option value="999">All</option>
+  </select>
+
+  <!-- ── PRINT BUTTONS ── -->
+  <div class="print-btns">
+    <button class="print-btn" id="printTableBtn" title="Print current page">
+      <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      Print Page
+    </button>
+    <button class="print-btn" id="printAllBtn" title="Print all filtered results">
+      <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      Print All
+    </button>
+    <button class="print-btn student-report" id="printStudentBtn" title="Print individual student report" style="display:none">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      Student Report
+    </button>
+  </div>
+</div>
+
+<!-- ── VIEW MODE BAR ── -->
+<div class="view-mode-bar">
+  <span class="vm-title">View Mode:</span>
+  <label>
+    <input type="checkbox" id="vmPublic"/>
+    Public mode (hide analytics)
+  </label>
+  <label>
+    <input type="checkbox" id="vmHideScores"/>
+    Hide scores below
+  </label>
+  <div id="adminThresholdWrap">
+    <input type="number" id="vmScoreThreshold" value="25" min="0" max="50" step="1"/>
+    <span style="font-size:.75rem;color:var(--muted2)">avg</span>
+  </div>
+  <label>
+    <input type="checkbox" id="vmReadOnly"/>
+    Read-only student view
+  </label>
+</div>
+
+<!-- ── PODIUM ── -->
+<div class="podium-section visible" id="podiumSec">
+  <div class="section-label">Top Performers 🏆</div>
+  <div class="podium-grid" id="podiumGrid"></div>
+</div>
+
+<!-- ── ANALYTICS ── -->
+<div class="analytics-section" id="analyticsSec">
+  <div class="section-label">Consolidated Analytics</div>
+  <div class="ag" id="analyticsGrid"></div>
+  <div class="two-col">
+    <div class="dc"><div class="dc-lbl">Score distribution</div><div id="distRows"></div></div>
+    <div class="dc"><div class="dc-lbl">Integrity overview</div><div id="intRows"></div></div>
+  </div>
+  <div class="section-label" style="margin-top:1.2rem;">Group Breakdown</div>
+  <div class="gtbl">
+    <table id="groupTbl">
+      <thead><tr>
+        <th>Group</th><th>Students</th><th>Avg FDS</th><th>Avg ML</th><th>Avg Overall</th><th>Top Scorer</th>
+      </tr></thead>
+      <tbody id="groupBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ── TABLE ── -->
+<div class="table-section" id="tableSec">
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th data-col="rank">Rank</th>
+        <th data-col="name">Student</th>
+        <th data-col="group">Grp</th>
+        <th data-col="fds">FDS <small style="opacity:.5">/50</small></th>
+        <th data-col="ml">ML &amp; EDA <small style="opacity:.5">/50</small></th>
+        <th data-col="avg">Average</th>
+        <th>Integrity</th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="no-results" id="noRes" style="display:none"><p>No students match your search.</p></div>
+  </div>
+</div>
+
+<!-- ── PAGINATION ── -->
+<div class="pagination" id="pagBar">
+  <span class="page-info" id="pageInfo"></span>
+  <div class="page-btns" id="pageBtns"></div>
+</div>
+
+<!-- ── LEGEND ── -->
+<div class="legend">
+  <div class="leg-i"><span class="idot g"></span> Consistent scores</div>
+  <div class="leg-i"><span class="idot y"></span> Minor gap / missing score</div>
+  <div class="leg-i"><span class="idot o"></span> Notable gap (13–20 pts)</div>
+  <div class="leg-i"><span class="idot r"></span> Large gap / absent</div>
+  <div style="margin-left:auto;color:var(--muted);font-size:.7rem;">Max score per test: 50</div>
+</div>
+
+<!-- ── SCRIPTS ── -->
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
